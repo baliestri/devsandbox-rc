@@ -1,0 +1,51 @@
+"$schema" = "https://starship.rs/config-schema.json"
+
+add_newline = false
+command_timeout = 1000
+
+format = """
+$container\
+$directory\
+$git_branch\
+$git_status\
+$nix_shell\
+$python\
+$nodejs\
+$golang\
+$rust\
+$cmd_duration\
+$line_break\
+$character"""
+
+[character]
+success_symbol = "[❯](bold green)"
+error_symbol = "[❯](bold red)"
+
+[container]
+format = "[$symbol ]($style)"
+style = "bold dimmed cyan"
+
+[directory]
+truncation_length = 4
+truncate_to_repo = true
+
+[git_branch]
+format = "on [$symbol$branch]($style) "
+style = "bold purple"
+
+[git_status]
+format = '([$all_status$ahead_behind]($style) )'
+style = "bold red"
+
+[nix_shell]
+format = "via [$symbol$state]($style) "
+symbol = "❄️ "
+style = "bold blue"
+
+[python]
+format = "via [${symbol}${pyenv_prefix}(${version} )(\\($virtualenv\\) )]($style)"
+
+[cmd_duration]
+min_time = 2000
+format = "took [$duration]($style) "
+style = "bold yellow"
