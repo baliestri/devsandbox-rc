@@ -1,0 +1,11 @@
+#!/usr/bin/env zsh
+# Deterministic Zsh entry point: loads conf.d modules in numeric order.
+
+export ZSH_CONFIG_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/zsh"
+
+if [[ -d "${ZSH_CONFIG_DIR}/conf.d" ]]; then
+  for _zsh_module in "${ZSH_CONFIG_DIR}/conf.d"/[0-9][0-9]-*.zsh(N); do
+    source "${_zsh_module}"
+  done
+  unset _zsh_module
+fi
