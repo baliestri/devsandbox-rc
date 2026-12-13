@@ -60,6 +60,7 @@ __zi_turbo "0c" has"eza" atinit"AUTOCD=1"
 zi light z-shell/zsh-eza
 
 zi depth"1" lucid wait"1a" for \
+  OMZL::functions.zsh \
   OMZL::git.zsh \
   OMZL::directories.zsh \
   OMZL::clipboard.zsh \
