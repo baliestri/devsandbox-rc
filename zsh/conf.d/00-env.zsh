@@ -6,6 +6,18 @@ export XDG_CACHE_HOME="${XDG_CACHE_HOME:-$HOME/.cache}"
 export XDG_DATA_HOME="${XDG_DATA_HOME:-$HOME/.local/share}"
 export XDG_STATE_HOME="${XDG_STATE_HOME:-$HOME/.local/state}"
 
+# Nix only hooks itself into bash, so load its profile script here
+# (single-user install first, then multi-user).
+for _hook in \
+  "${HOME}/.nix-profile/etc/profile.d/nix.sh" \
+  /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh; do
+  if [[ -r "${_hook}" ]]; then
+    emulate sh -c 'source "${_hook}"'
+    break
+  fi
+done
+unset _hook
+
 # Deduplicate PATH and FPATH
 typeset -gU cdpath fpath mailpath path
 
