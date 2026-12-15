@@ -9,6 +9,10 @@ export XDG_STATE_HOME="${XDG_STATE_HOME:-$HOME/.local/state}"
 # Deduplicate PATH and FPATH
 typeset -gU cdpath fpath mailpath path
 
+# WSL: the appended Windows PATH sits on a slow mount, and syntax highlighting searches it
+# on every unknown word, which lags typing. Drop those entries.
+[[ -n "${WSL_DISTRO_NAME:-}" ]] && path=(${path:#/mnt/[a-z]/*})
+
 for _dir in \
   "${HOME}/.local/bin" \
   "${HOME}/.local/sbin" \
