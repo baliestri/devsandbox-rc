@@ -3,27 +3,13 @@
 add_newline = false
 command_timeout = 1000
 
-format = """
-$container\
-$directory\
-$git_branch\
-$git_status\
-$nix_shell\
-$python\
-$nodejs\
-$golang\
-$rust\
-$cmd_duration\
-$line_break\
-$character"""
-
-[character]
-success_symbol = "[❯](bold green)"
-error_symbol = "[❯](bold red)"
-
 [container]
-format = "[$symbol ]($style)"
-style = "bold dimmed cyan"
+disabled = true
+
+[dotnet]
+symbol = '.NET'
+version_format = '${raw}'
+format = 'via [$symbol($version) ]($style)'
 
 [directory]
 truncation_length = 4
