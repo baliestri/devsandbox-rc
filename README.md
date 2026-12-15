@@ -1,43 +1,39 @@
-# DevSandbox RC
+# shellrc
 
-Personal shell configuration built around **Zsh + `z-shell/zi`** and **Starship**, designed to pair cleanly with [`devsandbox`](https://github.com/baliestri/devsandbox) (and any Linux/WSL/Dev Container environment).
-
-## Architecture
-
-- **Binaries (`devsandbox` / `shell-utils`)**: `zsh`, `starship`, `fzf`, `ripgrep`, `fd`, `bat`, `eza`, `zoxide`, `jq`, `yq`.
-- **Personal configuration (this repo)**: modular Zsh config (`zsh/conf.d/[0-9][0-9]-*.zsh`), `z-shell/zi` plugins, `fzf-tab` completion previews, conditional tool hooks, and `starship/starship.toml`.
+Personal shell configuration for **Fedora on WSL**, built around **Zsh + `z-shell/zi`** and **Starship**.
 
 ## Installation
 
-### Local / Manual
+Clone inside the WSL filesystem (not under `/mnt/`), then run the installer:
 
 ```bash
-./install.sh
+sudo dnf install -y git
+git clone https://github.com/baliestri/shellrc.git ~/.shellrc
+~/.shellrc/tools/install.sh
 ```
 
-### VS Code / Dev Containers (`settings.json`)
+The installer is idempotent and uses `sudo` only when something is missing. It:
 
-Once extracted into its own GitHub repository (e.g., `baliestri/devsandbox-rc`):
+1. Installs the missing packages with `dnf`: `zsh`, `git`, `curl`, `fzf`, `ripgrep`, `fd-find`, `bat`, `eza`, `zoxide`, `jq`, `yq`.
+2. Installs Starship into `~/.local/bin` with its official installer (Fedora does not package it).
+3. Symlinks the Zsh and Starship configs, backing up any existing files.
+4. Clones `z-shell/zi`.
+5. Sets Zsh as your default shell.
 
-```json
-{
-  "dotfiles.repository": "baliestri/devsandbox-rc",
-  "dotfiles.targetPath": "~/devsandbox-rc",
-  "dotfiles.installCommand": "install.sh"
-}
-```
+`mise`, `uv`, `podman` and Nix are optional: their hooks only run when the tool is present.
 
 ## Layout
 
 ```text
-devsandbox-rc/
-├── install.sh                    # Idempotent Dev Containers installer (symlinks + zi bootstrap)
+shellrc/
+├── tools/
+│   └── install.sh                # Idempotent Fedora installer (packages, symlinks, zi, shell)
 ├── starship/
-│   └── starship.toml             # Minimal, fast prompt for devcontainers & Linux
+│   └── starship.toml             # Minimal, fast prompt
 └── zsh/
     ├── zshrc                     # Deterministic loader for conf.d/[0-9][0-9]-*.zsh
     ├── conf.d/
-    │   ├── 00-env.zsh            # PATH, EDITOR/PAGER fallbacks, devsandbox profile hook
+    │   ├── 00-env.zsh            # PATH, EDITOR/PAGER fallbacks
     │   ├── 10-options.zsh        # History, AUTOCD, keybindings
     │   ├── 20-completion.zsh     # zstyle, fzf-tab previews, single cached compinit
     │   ├── 30-zi.zsh             # z-shell/zi Turbo plugins & OMZ snippets
@@ -45,14 +41,13 @@ devsandbox-rc/
     │   ├── 50-aliases.zsh        # Conditional modern CLI aliases
     │   └── 90-local.zsh          # Machine-local overrides (~/.zshrc.local)
     └── snippets/
-        ├── devsandbox-env.zsh    # Zsh-safe loader for /etc/profile.d/devsandbox*.sh
-        └── gnupg-as-ssh.zsh      # Container-safe GPG SSH agent (disabled by default)
+        └── gnupg-as-ssh.zsh      # GPG SSH agent (disabled by default)
 ```
 
-## Re-enabling `gnupg-as-ssh.zsh`
+## Enabling `gnupg-as-ssh.zsh`
 
-`zsh/snippets/gnupg-as-ssh.zsh` is fixed and container-safe, but **disabled by default**. To enable it on a native Linux host, uncomment its `zi snippet` line in `zsh/conf.d/30-zi.zsh`.
+`zsh/snippets/gnupg-as-ssh.zsh` is **disabled by default**. To use `gpg-agent` as your SSH agent, uncomment its `zi snippet` line in `zsh/conf.d/30-zi.zsh`.
 
 ## License
 
-devsandbox-rc is licensed under the [zlib/libpng License](https://github.com/baliestri/devsandbox-rc/blob/main/LICENSE.md).
+shellrc is licensed under the [zlib/libpng License](LICENSE.md).
