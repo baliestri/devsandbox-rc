@@ -71,6 +71,6 @@ zi depth"1" lucid wait"1b" for \
   OMZP::sudo \
   OMZP::extract
 
-# Optional: GPG agent as SSH agent (fixed & container-safe, disabled by default).
-# Uncomment on a native Linux host if you want gpg-agent to serve SSH keys:
+# Optional: GPG agent as SSH agent (disabled by default).
+# Uncomment if you want gpg-agent to serve SSH keys:
 # zi snippet "${ZSH_CONFIG_DIR}/snippets/gnupg-as-ssh.zsh"
