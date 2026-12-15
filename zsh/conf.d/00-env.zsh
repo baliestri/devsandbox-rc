@@ -54,5 +54,8 @@ else
   export PAGER="less"
 fi
 
+# SSH agent provided by pinentry-for-windows, when its socket exists
+[[ -e "/run/user/${UID}/pfw/S.ssh-agent" ]] && export SSH_AUTH_SOCK="/run/user/${UID}/pfw/S.ssh-agent"
+
 export CLICOLOR=1
 export BLOCK_SIZE="human-readable"
