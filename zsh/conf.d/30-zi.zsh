@@ -46,7 +46,8 @@ __zi_turbo "0c" atload'bindkey "^[[A" history-substring-search-up; bindkey "^[[B
 zi light zsh-users/zsh-history-substring-search
 
 # 3. Productivity plugins
-__zi_turbo "0c" pick"autopair.zsh"
+# autopair rebinds ^H (Ctrl+Backspace) to delete one character, so restore word deletion.
+__zi_turbo "0c" pick"autopair.zsh" atload"bindkey '^H' backward-kill-word"
 zi light hlissner/zsh-autopair
 
 __zi_turbo "0c"
