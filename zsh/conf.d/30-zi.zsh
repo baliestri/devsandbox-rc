@@ -72,6 +72,10 @@ zi depth"1" lucid wait"1b" for \
   OMZP::sudo \
   OMZP::extract
 
+# Local snippets
+__zi_turbo "1c" has"git-flow"
+zi snippet "${ZSH_CONFIG_DIR}/snippets/git-flow.zsh"
+
 # Optional: GPG agent as SSH agent (disabled by default).
 # Uncomment if you want gpg-agent to serve SSH keys:
 # zi snippet "${ZSH_CONFIG_DIR}/snippets/gnupg-as-ssh.zsh"

@@ -41,6 +41,7 @@ shellrc/
     │   ├── 50-aliases.zsh        # Conditional modern CLI aliases
     │   └── 90-local.zsh          # Machine-local overrides (~/.zshrc.local)
     └── snippets/
+        ├── git-flow.zsh          # git flow aliases
         └── gnupg-as-ssh.zsh      # GPG SSH agent (disabled by default)
 ```
 
