@@ -60,5 +60,14 @@ fi
 # Silence the "external compose provider" warning from `podman compose`
 (( $+commands[podman-compose] )) && export PODMAN_COMPOSE_WARNING_LOGS=false
 
+# WSL: use the remote Podman service. An environment variable (not a shell function) so that
+# podman-compose and scripts, which run `podman` themselves, reach the same service.
+if [[ -n "${WSL_DISTRO_NAME:-}" && -z "${CONTAINER_CONNECTION:-}" ]] && (( $+commands[podman] )); then
+  _podman_conn="$(podman system connection list --format '{{if .Default}}{{.Name}}{{end}}' 2>/dev/null)"
+  _podman_conn="${_podman_conn//[[:space:]]/}"
+  [[ -n "${_podman_conn}" ]] && export CONTAINER_CONNECTION="${_podman_conn}"
+  unset _podman_conn
+fi
+
 export CLICOLOR=1
 export BLOCK_SIZE="human-readable"
