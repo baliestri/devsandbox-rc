@@ -8,12 +8,6 @@ if (( $+commands[bat] )); then
   alias cat='bat --paging=never'
 fi
 
-if (( $+commands[podman] )); then
-  alias d='podman'
-elif (( $+commands[docker] )); then
-  alias d='docker'
-fi
-
 # WSL: talk to the remote Podman service, except for `podman machine`.
 if [[ -n "${WSL_DISTRO_NAME:-}" ]] && (( $+commands[podman] )); then
   podman() {
