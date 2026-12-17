@@ -57,5 +57,8 @@ fi
 # SSH agent provided by pinentry-for-windows, when its socket exists
 [[ -e "/run/user/${UID}/pfw/S.ssh-agent" ]] && export SSH_AUTH_SOCK="/run/user/${UID}/pfw/S.ssh-agent"
 
+# Silence the "external compose provider" warning from `podman compose`
+(( $+commands[podman-compose] )) && export PODMAN_COMPOSE_WARNING_LOGS=false
+
 export CLICOLOR=1
 export BLOCK_SIZE="human-readable"
