@@ -88,6 +88,7 @@ install_starship
 link_file "${DOTFILES_DIR}/zsh" "${XDG_CONFIG_HOME}/zsh"
 link_file "${DOTFILES_DIR}/zsh/zshrc" "${HOME}/.zshrc"
 link_file "${DOTFILES_DIR}/starship/starship.toml" "${XDG_CONFIG_HOME}/starship.toml"
+link_file "${DOTFILES_DIR}/helix/config.toml" "${XDG_CONFIG_HOME}/helix/config.toml"
 
 # Bootstrap z-shell/zi ahead of first interactive shell
 ZI_HOME="${HOME}/.zi"

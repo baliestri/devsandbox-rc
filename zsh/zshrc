@@ -9,3 +9,12 @@ if [[ -d "${ZSH_CONFIG_DIR}/conf.d" ]]; then
   done
   unset _zsh_module
 fi
+
+# Keep Helix config linked to the repository copy
+_hx_src="${ZSH_CONFIG_DIR:A:h}/helix/config.toml"
+_hx_dest="${XDG_CONFIG_HOME:-$HOME/.config}/helix/config.toml"
+if [[ -f "${_hx_src}" && "${_hx_dest:A}" != "${_hx_src}" ]]; then
+  mkdir -p "${_hx_dest:h}"
+  ln -sfn "${_hx_src}" "${_hx_dest}"
+fi
+unset _hx_src _hx_dest

@@ -1,0 +1,41 @@
+[editor]
+line-number = "relative"
+default-yank-register = "+"
+
+[editor.cursor-shape]
+insert = "bar"
+normal = "block"
+select = "underline"
+
+[keys.normal]
+"0" = "goto_line_start"
+"^" = "goto_first_nonwhitespace"
+"$" = "goto_line_end"
+G = "goto_file_end"
+"%" = "match_brackets"
+"{" = ["extend_to_line_bounds", "goto_prev_paragraph"]
+"}" = ["extend_to_line_bounds", "goto_next_paragraph"]
+D = ["extend_to_line_bounds", "delete_selection", "normal_mode"]
+C = ["extend_to_line_bounds", "change_selection"]
+V = ["select_mode", "extend_to_line_bounds"]
+d = { d = ["extend_line_below", "delete_selection"] }
+C-left = "move_prev_word_start"
+C-right = "move_next_word_start"
+C-del = ["move_next_word_start", "delete_selection"]
+
+[keys.select]
+"0" = "goto_line_start"
+"^" = "goto_first_nonwhitespace"
+"$" = "goto_line_end"
+G = "goto_file_end"
+"%" = "match_brackets"
+i = "select_textobject_inner"
+a = "select_textobject_around"
+C-left = "extend_prev_word_start"
+C-right = "extend_next_word_start"
+
+[keys.insert]
+C-left = ["move_prev_word_start", "collapse_selection"]
+C-right = ["move_next_word_start", "collapse_selection"]
+C-del = "delete_word_forward"
+C-backspace = "delete_word_backward"
