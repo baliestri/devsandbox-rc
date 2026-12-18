@@ -49,7 +49,9 @@ done
 unset _dir
 
 # Editor fallback chain
-if (( $+commands[nvim] )); then
+if (( $+commands[hx] )); then
+  export EDITOR="hx"
+elif (( $+commands[nvim] )); then
   export EDITOR="nvim"
 elif (( $+commands[vim] )); then
   export EDITOR="vim"
