@@ -25,12 +25,26 @@ typeset -gU cdpath fpath mailpath path
 # on every unknown word, which lags typing. Drop those entries.
 [[ -n "${WSL_DISTRO_NAME:-}" ]] && path=(${path:#/mnt/[a-z]/*})
 
+# Resolve DOTNET_ROOT from an existing installation if not already set.
+if [[ -z "${DOTNET_ROOT:-}" ]]; then
+  for _dotnet_dir in \
+    "${XDG_DATA_HOME}/mise/dotnet-root" \
+    "${HOME}/.dotnet"; do
+    if [[ -x "${_dotnet_dir}/dotnet" ]]; then
+      export DOTNET_ROOT="${_dotnet_dir}"
+      break
+    fi
+  done
+  unset _dotnet_dir
+fi
+
 for _dir in \
   "${HOME}/.local/bin" \
   "${HOME}/.local/sbin" \
   "${HOME}/.local/share/pnpm" \
+  "${DOTNET_ROOT:-}" \
   "${HOME}/.dotnet/tools"; do
-  [[ -d "${_dir}" ]] && path=("${_dir}" $path)
+  [[ -n "${_dir}" && -d "${_dir}" ]] && path=("${_dir}" $path)
 done
 unset _dir
 
