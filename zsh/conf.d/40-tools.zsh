@@ -6,6 +6,15 @@
 (( $+commands[zoxide] )) && eval "$(zoxide init zsh)"
 (( $+commands[fzf] )) && source <(fzf --zsh)
 
+# WSL: report CWD to Windows Terminal (OSC 9;9) so split pane / duplicate tab preserves directory.
+if [[ -n "${WSL_DISTRO_NAME:-}" ]] && (( $+commands[wslpath] )); then
+  autoload -Uz add-zsh-hook
+  __wt_set_cwd() {
+    printf '\e]9;9;%s\e\\' "$(wslpath -w "${PWD}")"
+  }
+  add-zsh-hook precmd __wt_set_cwd
+fi
+
 # Generate and cache CLI completions once per installed tool
 _comp_dir="${XDG_CACHE_HOME:-$HOME/.cache}/zsh/completions"
 [[ -d "${_comp_dir}" ]] || mkdir -p "${_comp_dir}"
