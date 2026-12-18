@@ -29,6 +29,10 @@ setopt PUSHD_SILENT
 setopt INTERACTIVE_COMMENTS
 setopt NO_NOMATCH
 
+# Treat non-alphanumeric characters (@, /, ., -, _, etc.) as word boundaries
+# for ^W, ^H (Ctrl+Backspace), Ctrl+Delete, and Ctrl+Left/Right.
+WORDCHARS=''
+
 # Standard Emacs keybindings + common terminal navigation keys
 bindkey -e
 bindkey '^[[H' beginning-of-line
