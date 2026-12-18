@@ -5,8 +5,9 @@ alias reload='exec zsh'
 alias g='git'
 
 if (( $+commands[bat] )); then
-  alias cat='bat --paging=never'
+  alias cat='bat --style=plain --paging=never'
 fi
+alias rcat='command cat'
 
 if (( $+commands[rg] )); then
   alias grep='rg'
